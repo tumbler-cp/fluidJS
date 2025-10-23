@@ -10,7 +10,7 @@ const params: SimParams = {
   scale: 5,
 };
 
-// === Настройка Canvas ===
+
 const canvas = document.createElement("canvas");
 document.body.style.margin = "0";
 document.body.style.background = "#000";
@@ -21,11 +21,11 @@ document.body.appendChild(canvas);
 const ctx = canvas.getContext("2d")!;
 const grid = new FluidGrid(params.N);
 
-// === Создание препятствия ===
+
 const obstacle = new Obstacle(
-  15, // радиус
-  Math.floor(params.N / 2), // центр X
-  Math.floor(params.N / 2)  // центр Y
+  15, 
+  Math.floor(params.N / 2), 
+  Math.floor(params.N / 2)  
 );
 
 let mouseDown = false;
@@ -48,7 +48,7 @@ canvas.addEventListener("mousemove", (e) => {
 
   if (x < 1 || x > params.N || y < 1 || y > params.N) return;
   
-  // Проверяем, не попадает ли точка в препятствие
+  
   if (obstacle.isPointInside(x, y)) return;
 
   addDensity(grid, x, y, 150);
@@ -63,7 +63,7 @@ canvas.addEventListener("mousemove", (e) => {
   lastY = y;
 });
 
-// === Цикл ===
+
 function loop() {
   stepFluid(grid, params);
   obstacle.applyBoundaryConditions(grid);

@@ -170,7 +170,7 @@ export function stepFluid(g: FluidGrid, p: SimParams) {
   const visc = p.viscosity;
   const dt = p.dt;
 
-  // Velocity step
+  
   addSource(g.velX, g.velXPrev, dt);
   addSource(g.velY, g.velYPrev, dt);
 
@@ -182,12 +182,12 @@ export function stepFluid(g: FluidGrid, p: SimParams) {
   advect(2, g.velY, g.velYPrev, g.velXPrev, g.velYPrev, dt, N);
   project(g.velX, g.velY, g.velXPrev, g.velYPrev, N);
 
-  // Density step
+  
   addSource(g.dens, g.densPrev, dt);
   diffuse(0, g.densPrev, g.dens, diff, dt, N);
   advect(0, g.dens, g.densPrev, g.velX, g.velY, dt, N);
 
-  // Очистка источников
+  
   g.densPrev.fill(0);
   g.velXPrev.fill(0);
   g.velYPrev.fill(0);

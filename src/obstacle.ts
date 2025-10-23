@@ -23,7 +23,7 @@ export class Obstacle {
     for (let j = 1; j <= N; j++) {
       for (let i = 1; i <= N; i++) {
         if (this.isPointInside(i, j)) {
-          // Обнуляем плотность и скорость внутри препятствия
+          
           grid.dens[IX(i, j, N)] = 0;
           grid.densPrev[IX(i, j, N)] = 0;
           grid.velX[IX(i, j, N)] = 0;
